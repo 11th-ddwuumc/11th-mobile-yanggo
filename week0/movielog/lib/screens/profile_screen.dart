@@ -9,6 +9,7 @@ import '../view_models/auth_view_model.dart';
 import '../widgets/common_app_bar.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/stat_item.dart';
+import 'about_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -23,6 +24,12 @@ class ProfileScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '내 프로필',
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             onPressed: auth.storageCleanupInProgress
                 ? null
